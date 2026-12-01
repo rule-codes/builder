@@ -1,0 +1,10 @@
+description: "A shared, macro-free result-builder grammar for declarative element collection, in Swift."
+topics:
+  - molecules
+  - result-builder
+  - builder
+  - dsl
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: molecules
