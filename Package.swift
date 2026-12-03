@@ -26,10 +26,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(
-            url: "https://github.com/rule-codes/buffer-linear",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear"]),
         .package(
             url: "https://github.com/rule-codes/initialization",
             branch: "main"
@@ -41,18 +38,9 @@ let package = Package(
         .target(
             name: "Builder",
             dependencies: [
-                .product(
-                    name: "Buffer Linear",
-                    package: "buffer-linear"
-                ),
-                .product(
-                    name: "Initialization",
-                    package: "initialization"
-                ),
-                .product(
-                    name: "Memory Allocator",
-                    package: "memory"
-                ),
+                .product(name: "Buffer Linear", package: "buffer"),
+                .product(name: "Initialization", package: "initialization"),
+                .product(name: "Memory Allocator", package: "memory"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Memory Small", package: "memory"),
             ]
@@ -72,7 +60,7 @@ let package = Package(
             name: "Builder Tests",
             dependencies: [
                 .target(name: "Builder"),
-                .product(name: "Buffer Linear", package: "buffer-linear"),
+                .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Memory Small", package: "memory"),
                 .product(name: "Storage", package: "storage"),
             ]
