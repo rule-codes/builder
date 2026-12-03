@@ -34,11 +34,7 @@ let package = Package(
             url: "https://github.com/rule-codes/initialization",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/memory-allocation",
-            branch: "main",
-            traits: ["MemorySmall", "MemoryAllocatorArena", "MemoryInline"]
-        ),
+        .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["MemorySmall", "MemoryAllocatorArena", "MemoryInline"]),
         .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
     ],
     targets: [
@@ -55,10 +51,10 @@ let package = Package(
                 ),
                 .product(
                     name: "Memory Allocator",
-                    package: "memory-allocation"
+                    package: "memory"
                 ),
                 .product(name: "Storage", package: "storage"),
-                .product(name: "Memory Small", package: "memory-allocation"),
+                .product(name: "Memory Small", package: "memory"),
             ]
         ),
         .target(
@@ -77,7 +73,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Builder"),
                 .product(name: "Buffer Linear", package: "buffer-linear"),
-                .product(name: "Memory Small", package: "memory-allocation"),
+                .product(name: "Memory Small", package: "memory"),
                 .product(name: "Storage", package: "storage"),
             ]
         ),
