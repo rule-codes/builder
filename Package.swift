@@ -15,7 +15,7 @@ let package = Package(
         .library(
             name: "Builder",
             targets: ["Builder"]
-        ),
+        )
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear"]),
