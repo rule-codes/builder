@@ -16,14 +16,6 @@ let package = Package(
             name: "Builder",
             targets: ["Builder"]
         ),
-        .library(
-            name: "Builder Standard Library Integration",
-            targets: ["Builder Standard Library Integration"]
-        ),
-        .library(
-            name: "Builder Apple Foundation Integration",
-            targets: ["Builder Apple Foundation Integration"]
-        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear"]),
@@ -43,17 +35,6 @@ let package = Package(
                 .product(name: "Memory Allocator", package: "memory"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Memory Small", package: "memory"),
-            ]
-        ),
-        .target(
-            name: "Builder Standard Library Integration",
-            dependencies: [.target(name: "Builder")]
-        ),
-        .target(
-            name: "Builder Apple Foundation Integration",
-            dependencies: [
-                .target(name: "Builder"),
-                .target(name: "Builder Standard Library Integration"),
             ]
         ),
         .testTarget(
