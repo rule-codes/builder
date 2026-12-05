@@ -25,7 +25,7 @@ extension Fixture.Ints {
         var out: [Int] = []
         var rest = storage
         while !rest.isEmpty {
-            out.append(rest.remove.first())
+            out.append(rest.remove(from: .front))
         }
         return out
     }

@@ -73,7 +73,7 @@ extension Builder where Component: ~Copyable {
         var result = consume accumulated
         var rest = consume next
         while !rest.isEmpty {
-            result.append(rest.remove.first())
+            result.append(rest.remove(from: .front))
         }
         return result
     }

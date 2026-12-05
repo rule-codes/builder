@@ -25,7 +25,7 @@ extension Fixture.Tokens {
         var out: [Int] = []
         var rest = storage
         while !rest.isEmpty {
-            out.append(rest.remove.first().id)
+            out.append(rest.remove(from: .front).id)
         }
         return out
     }

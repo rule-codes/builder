@@ -21,7 +21,7 @@ extension Buildable where Self: ~Copyable {
         try self.init()
         var buffer = content()
         while !buffer.isEmpty {
-            self.add(buffer.remove.first())
+            self.add(buffer.remove(from: .front))
         }
     }
 }
