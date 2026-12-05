@@ -32,7 +32,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Initialization", package: "initialization"),
-                .product(name: "Memory Allocator", package: "memory"),
+                .product(name: "Memory", package: "memory"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Memory Small", package: "memory"),
             ]
