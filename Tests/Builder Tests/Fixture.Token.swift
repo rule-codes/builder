@@ -2,11 +2,11 @@ import Builder
 
 extension Fixture {
 
-    public struct Token: ~Copyable {
+    struct Token: ~Copyable {
 
-        public var id: Int
+        var id: Int
 
-        public init(_ id: Int) {
+        init(_ id: Int) {
             self.id = id
         }
     }

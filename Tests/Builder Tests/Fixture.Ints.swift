@@ -1,16 +1,16 @@
-public import Buffer_Linear
-public import Builder
-public import Memory
-public import Memory_Small
-public import Storage
+import Buffer_Linear
+import Builder
+import Memory
+import Memory_Small
+import Storage
 
 extension Fixture {
 
-    public struct Ints: ~Copyable {
+    struct Ints: ~Copyable {
 
-        public var storage: Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Int>>.Linear
+        var storage: Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Int>>.Linear
 
-        public init(
+        init(
             @Builder<Int> _ content: () ->
                 Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Int>>.Linear
         ) {

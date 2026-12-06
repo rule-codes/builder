@@ -1,12 +1,12 @@
-public import Builder
+import Builder
 
 extension Fixture {
 
-    public struct Unique {
+    struct Unique {
 
-        public var elements: [Int]
+        var elements: [Int]
 
-        public init() {
+        init() {
             self.elements = []
         }
     }
@@ -14,7 +14,7 @@ extension Fixture {
 
 extension Fixture.Unique: Buildable {
 
-    public mutating func add(_ element: consuming Int) {
+    mutating func add(_ element: consuming Int) {
         if !elements.contains(element) {
             elements.append(element)
         }

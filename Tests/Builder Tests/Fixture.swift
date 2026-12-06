@@ -1,1 +1,1 @@
-public enum Fixture {}
+enum Fixture {}

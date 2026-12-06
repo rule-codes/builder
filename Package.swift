@@ -41,6 +41,7 @@ let package = Package(
             name: "Builder Tests",
             dependencies: [
                 .target(name: "Builder"),
+                .product(name: "Memory", package: "memory"),
                 .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Memory Small", package: "memory"),
                 .product(name: "Storage", package: "storage"),
