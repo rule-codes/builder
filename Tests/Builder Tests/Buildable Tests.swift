@@ -36,7 +36,7 @@ extension `Buildable Tests`.Unit {
 extension `Buildable Tests`.`Edge Case` {
 
     @Test
-    func `an empty body yields the Initiable empty value`() {
+    func `an empty body yields the Initialization.Protocol empty value`() {
         let unique = Fixture.Unique {}
         #expect(unique.elements == [])
     }

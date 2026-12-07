@@ -4,7 +4,7 @@ public import Memory
 public import Memory_Small
 public import Storage
 
-public protocol Buildable: Initiable, ~Copyable {
+public protocol Buildable: Initialization.`Protocol`, ~Copyable {
 
     associatedtype Element: ~Copyable
 
