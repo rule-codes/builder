@@ -28,6 +28,32 @@ extension `Builder Tests`.Unit {
     }
 
     @Test
+    func `an optional value adds its element only when it is present`() {
+        let present: Int? = 2
+        let absent: Int? = nil
+        let ints = Fixture.Ints {
+            1
+            present
+            absent
+            3
+        }
+        #expect(ints.values() == [1, 2, 3])
+    }
+
+    @Test
+    func `the result of one body is an expression of another, in its place`() {
+        let tokens = Fixture.Tokens {
+            Fixture.Token(1)
+            Fixture.Tokens {
+                Fixture.Token(2)
+                Fixture.Token(3)
+            }.storage
+            Fixture.Token(4)
+        }
+        #expect(tokens.ids() == [1, 2, 3, 4])
+    }
+
+    @Test
     func `a two element body drains and terminates`() {
         let tokens = Fixture.Tokens {
             Fixture.Token(1)

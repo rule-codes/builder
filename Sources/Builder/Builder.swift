@@ -52,20 +52,6 @@ extension Builder where Component: ~Copyable {
 
     @inlinable
     public static func buildPartialBlock(
-        first: Void
-    ) -> Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear {
-        Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear(
-            minimumCapacity: .zero
-        )
-    }
-
-    @inlinable
-    public static func buildPartialBlock(
-        first: Never
-    ) -> Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear {}
-
-    @inlinable
-    public static func buildPartialBlock(
         accumulated:
             consuming Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear,
         next: consuming Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear
