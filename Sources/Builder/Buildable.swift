@@ -20,8 +20,8 @@ extension Buildable where Self: ~Copyable {
     ) throws(Failure) {
         try self.init()
         var buffer = content()
-        while !buffer.isEmpty {
-            self.add(buffer.remove(from: .front))
+        while let element = buffer.remove(from: .front) {
+            self.add(element)
         }
     }
 }

@@ -58,8 +58,8 @@ extension Builder where Component: ~Copyable {
     ) -> Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear {
         var result = consume accumulated
         var rest = consume next
-        while !rest.isEmpty {
-            result.append(rest.remove(from: .front))
+        while let element = rest.remove(from: .front) {
+            result.append(element)
         }
         return result
     }

@@ -24,8 +24,8 @@ extension Fixture.Ints {
     public consuming func values() -> [Int] {
         var out: [Int] = []
         var rest = storage
-        while !rest.isEmpty {
-            out.append(rest.remove(from: .front))
+        while let element = rest.remove(from: .front) {
+            out.append(element)
         }
         return out
     }

@@ -24,8 +24,8 @@ extension Fixture.Tokens {
     public consuming func ids() -> [Int] {
         var out: [Int] = []
         var rest = storage
-        while !rest.isEmpty {
-            out.append(rest.remove(from: .front).id)
+        while let element = rest.remove(from: .front) {
+            out.append(element.id)
         }
         return out
     }
