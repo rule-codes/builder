@@ -13,7 +13,7 @@ extension Fixture {
         init() {
             self.storage = Buffer<
                 Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Fixture.Token>
-            >.Linear(minimumCapacity: .zero)
+            >.Linear()
         }
     }
 }

@@ -13,7 +13,7 @@ extension Builder where Component: ~Copyable {
         _ expression: consuming Component
     ) -> Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear {
         var result = Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear(
-            minimumCapacity: .one
+            minimumCapacity: .init(clamping: .one)
         )
         result.append(consume expression)
         return result
@@ -31,9 +31,7 @@ extension Builder where Component: ~Copyable {
     public static func buildExpression(
         _ expression: consuming Component?
     ) -> Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear {
-        var result = Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear(
-            minimumCapacity: .zero
-        )
+        var result = Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear()
         if let value = consume expression {
             result.append(consume value)
         }
@@ -71,9 +69,7 @@ extension Builder where Component: ~Copyable {
     public static func buildBlock()
         -> Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear
     {
-        Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear(
-            minimumCapacity: .zero
-        )
+        Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear()
     }
 }
 
@@ -87,9 +83,7 @@ extension Builder where Component: ~Copyable {
         if let result = consume component {
             return consume result
         }
-        return Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear(
-            minimumCapacity: .zero
-        )
+        return Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear()
     }
 
     @inlinable
@@ -123,9 +117,7 @@ extension Builder where Component: Copyable {
         _ expression: S
     ) -> Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear
     where S.Element == Component {
-        var result = Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear(
-            minimumCapacity: .zero
-        )
+        var result = Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<Component>>.Linear()
         for value in expression {
             result.append(value)
         }
