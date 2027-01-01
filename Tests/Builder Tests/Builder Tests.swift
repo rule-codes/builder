@@ -6,7 +6,6 @@ struct `Builder Tests` {
     @Suite struct Unit {}
     @Suite struct `Edge Case` {}
     @Suite struct Integration {}
-    @Suite(.serialized) struct Performance {}
 }
 
 extension `Builder Tests`.Unit {
@@ -120,9 +119,6 @@ extension `Builder Tests`.Integration {
         }
         #expect(ints.values() == [1, 2, 3, 5, 6, 7, 8])
     }
-}
-
-extension `Builder Tests`.Performance {
 
     @Test
     func `repeated declarative construction stays correct under load`() {
