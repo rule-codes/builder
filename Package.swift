@@ -15,7 +15,11 @@ let package = Package(
         .library(
             name: "Builder",
             targets: ["Builder"]
-        )
+        ),
+        .library(
+            name: "Builder Test Support",
+            targets: ["Builder Test Support"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear"]),
@@ -37,9 +41,18 @@ let package = Package(
                 .product(name: "Memory Small", package: "memory"),
             ]
         ),
+        .target(
+            name: "Builder Test Support",
+            dependencies: [
+                .target(name: "Builder"),
+                .product(name: "Initialization Test Support", package: "initialization"),
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Builder Tests",
             dependencies: [
+                .target(name: "Builder Test Support"),
                 .target(name: "Builder"),
                 .product(name: "Memory", package: "memory"),
                 .product(name: "Buffer Linear", package: "buffer"),

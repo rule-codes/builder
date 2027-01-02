@@ -1,4 +1,5 @@
 import Builder
+import Builder_Test_Support
 import Testing
 
 @Suite
@@ -74,5 +75,13 @@ extension `Buildable Tests`.Integration {
             4...5
         }
         #expect(unique.elements == [1, 2, 3, 4, 5])
+    }
+}
+
+extension `Buildable Tests`.Integration {
+
+    @Test
+    func `the same adds give equal values`() {
+        #expect(Builder<Int>.Laws.determinism(Fixture.Unique.self, adding: [3, 1, 3]) { $0.elements })
     }
 }
